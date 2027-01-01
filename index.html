@@ -1,0 +1,88 @@
+<!-- بطاقات الشرح العملي الثابتة: وضع الإفاقة و CPR -->
+<section class="core-guides" dir="rtl" aria-label="الأدلة العملية الأساسية">
+  <div class="guides-header">
+    <h2>الأدلة العملية الأساسية</h2>
+    <p>اضغطي على أي بطاقة لعرض الخطوات المفصّلة والفروق حسب العمر</p>
+  </div>
+
+  <div class="guides-grid">
+    <!-- بطاقة وضع الإفاقة -->
+    <article class="guide-card" id="recovery-guide">
+      <button class="guide-toggle" type="button" aria-expanded="true" onclick="toggleGuide('recovery-body', this)">
+        <span class="guide-badge">وضعية آمنة</span>
+        <h3>وضع الإفاقة (Recovery Position)</h3>
+        <span class="guide-arrow">▾</span>
+      </button>
+
+      <div class="guide-body" id="recovery-body">
+        <p class="guide-lead">
+          تُستخدم لشخص <strong>فاقد للوعي لكنه يتنفس طبيعيًا</strong> لمنع رجوع اللسان وتصريف القيء أو السوائل بعيدًا عن مجرى الهواء.
+        </p>
+
+        <ol class="guide-steps">
+          <li><strong>إزالة العوائق:</strong> انزعي النظارات إن وُجدت وتأكدي من خلو الجيوب من الأجسام الحادة.</li>
+          <li><strong>الذراع القريبة:</strong> مدّي الذراع القريبة منكِ بزاوية 90 درجة وراحة اليد للأعلى.</li>
+          <li><strong>الذراع البعيدة:</strong> مرّريها عبر الصدر لتلامس ظهر كفها الخد القريب منكِ وثبّتيها بيدكِ.</li>
+          <li><strong>ثني الركبة البعيدة:</strong> اثنيها للأعلى مع إبقاء القدم ثابتة على الأرض.</li>
+          <li><strong>التدوير بحذر:</strong> اسحبي الركبة المثنية نحوكِ ليدور الجسم ككتلة واحدة على جنبه.</li>
+          <li><strong>المجرى والمراقبة:</strong> أميلي الذقن قليلًا للأعلى وراقبي التنفس حتى وصول الإسعاف <strong>9999</strong>.</li>
+        </ol>
+
+        <div class="guide-ages">
+          <div><strong>رضيع (&lt;1 سنة):</strong> لا يُلفّ كالبالغ؛ يُحمل مائلًا قليلًا على الجانب مع إسناد الرأس والرقبة.</div>
+          <div><strong>طفل (1–12 سنة):</strong> نفس الخطوات بلطف أكبر وبحركة هادئة.</div>
+          <div><strong>كبار السن (65+):</strong> راقبي تيبّس المفاصل وآلام الظهر دون ليّ الرقبة بقوة.</div>
+        </div>
+
+        <div class="guide-warning">
+          <strong>تنبيه منع/تعديل:</strong> في الحوادث أو ضربة الرأس أو الظهر لا يُقلّب المصاب عند الاشتباه بإصابة العمود الفقري إلا عند خطر مباشر على مجرى الهواء (مثل القيء المستمر)، وعندها يُدار ككتلة واحدة مع دعم الرقبة.
+        </div>
+      </div>
+    </article>
+
+    <!-- بطاقة الإنعاش القلبي الرئوي CPR -->
+    <article class="guide-card" id="cpr-guide">
+      <button class="guide-toggle" type="button" aria-expanded="true" onclick="toggleGuide('cpr-body', this)">
+        <span class="guide-badge gold">طوارئ حرجة</span>
+        <h3>الإنعاش القلبي الرئوي (CPR)</h3>
+        <span class="guide-arrow">▾</span>
+      </button>
+
+      <div class="guide-body" id="cpr-body">
+        <p class="guide-lead">
+          يُستخدم عندما يكون المصاب <strong>غير مستجيب ولا يتنفس طبيعيًا</strong> (أو يلهث بشكل متقطع جدًا). اتصلي فورًا بـ <strong>9999</strong> واطلبي جهاز <strong>AED</strong>.
+        </p>
+
+        <div class="age-tabs" role="tablist" aria-label="الفئات العمرية للإنعاش">
+          <button type="button" class="age-tab active" onclick="showCprAge('adult', this)">بالغ / كبار السن</button>
+          <button type="button" class="age-tab" onclick="showCprAge('child', this)">طفل (1–12)</button>
+          <button type="button" class="age-tab" onclick="showCprAge('infant', this)">رضيع (&lt;1)</button>
+        </div>
+
+        <div class="cpr-panel active" id="cpr-adult">
+          <ul class="guide-list">
+            <li><strong>المكان:</strong> منتصف الصدر (عظمة القص بين الحلمتين).</li>
+            <li><strong>العمق والسرعة:</strong> ضغطات بعمق <strong>5–6 سم</strong> وبمعدل <strong>100–120 ضغطة/دقيقة</strong> مع ارتداد كامل للصدر.</li>
+            <li><strong>النسبة:</strong> <strong>30 ضغطة : نفَسان إنقاذيان</strong> (أو ضغطات متواصلة فقط عند عدم التدريب أو غياب حاجز الأمان).</li>
+          </ul>
+        </div>
+
+        <div class="cpr-panel" id="cpr-child">
+          <ul class="guide-list">
+            <li><strong>المكان:</strong> منتصف الصدر بيد واحدة أو بكلتا اليدين حسب حجم الطفل.</li>
+            <li><strong>العمق والسرعة:</strong> نحو <strong>ثلث عمق الصدر</strong> بمعدل <strong>100–120 ضغطة/دقيقة</strong>.</li>
+            <li><strong>النسبة:</strong> <strong>30 : 2</strong> (وفي الغرق يبدأ المسعف المنفرد غالبًا بـ 5 نفَسات إنقاذية أولًا).</li>
+          </ul>
+        </div>
+
+        <div class="cpr-panel" id="cpr-infant">
+          <ul class="guide-list">
+            <li><strong>المكان:</strong> منتصف الصدر أسفل خط الحلمتين قليلًا.</li>
+            <li><strong>الطريقة:</strong> باستخدام <strong>إصبعين</strong> (أو الإبهامين عند وجود مسعفين) مع تجنّب الضغط على البطن.</li>
+            <li><strong>العمق:</strong> نحو <strong>ثلث عمق الصدر</strong> بمعدل <strong>100–120 ضغطة/دقيقة</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
