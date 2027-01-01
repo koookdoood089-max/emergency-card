@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NFC Emergency First-Aid Card | بطاقة إسعاف أولي</title>
+  <style>
+    :root {
+      --bg: #eef3f6;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --accent-soft: #e6f4f1;
+      --danger-bg: #fff1f2;
+      --danger-border: #e11d48;
+      --danger-text: #9f1239;
+      --border: #dce4ec;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 12px;
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 6px;
+    }
+
+    .lang-switch button {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .lang-switch button.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    h1 {
+      margin: 4px 0 6px;
+      font-size: 22px;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 12px;
+      line-height: 1.65;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 10px 0 6px;
+    }
+
+    .age-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .age-btn {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 9px 10px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .age-btn.active {
+      background: #1e293b;
+      color: #fff;
+      border-color: #1e293b;
+    }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .case-btn {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 9px 8px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .case-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .age-note {
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .alert-box {
+      background: var(--danger-bg);
+      border: 1.5px solid var(--danger-border);
+      color: var(--danger-text);
+      border-radius: 13px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .poster-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: #f8fafc;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .poster-box img {
+      max-width: 100%;
+      max-height: 460px;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto 8px;
+    }
+
+    .poster-caption {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    h2 {
+      font-size: 16px;
+      margin: 0 0 10px;
+    }
+
+    .steps-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .step-card {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 14px;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: #f8fafc;
+    }
+
+    @media (max-width: 600px) {
+      .step-card {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+    }
+
+    .media-box {
+      width: 160px;
+      height: 112px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .media-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .step-num {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .step-title {
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .step-desc {
+      font-size: 13.5px;
+      color: #1e293b;
+      line-height: 1.75;
+    }
+
+    .actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      width: 100%;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      border-radius: 12px;
+      padding: 15px 16px;
+      font-size: 16px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-call { background: #b91c1c; color: #fff; }
+    .btn-help { background: #d97706; color: #fff; }
+    .btn-copy { background: #0f766e; color: #fff; }
+    .btn-stop { background: #334155; color: #fff; }
+
+    .flash-banner {
+      display: none;
+      padding: 14px;
+      border-radius: 12px;
+      background: #dc2626;
+      color: #fff;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 12px;
+      animation: pulse 0.8s infinite alternate;
+    }
+
+    .flash-banner.active { display: block; }
+
+    @keyframes pulse {
+      from { opacity: 1; }
+      to { opacity: 0.65; }
+    }
+
+    .acc-panel {
+      margin-top: 10px;
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      padding: 16px;
+      background: #f0fdfa;
+    }
+
+    .acc-title {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
+
+    .acc-desc {
+      text-align: center;
+      color: #475569;
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+
+    .status-msg {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 700;
+      min-height: 20px;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .disclaimer {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="topbar">
+        <span class="badge" id="badge"></span>
+        <div class="lang-switch">
+          <button id="btn-ar" class="active" type="button" onclick="setLang('ar')">العربية</button>
+          <button id="btn-en" type="button" onclick="setLang('en')">English</button>
+        </div>
+      </div>
+
+      <h1 id="case-title"></h1>
+      <div class="meta" id="meta-info"></div>
+
+      <div class="section-label" id="age-label"></div>
+      <div class="age-bar" id="age-bar"></div>
+
+      <div class="section-label" id="case-label"></div>
+      <div class="cases-grid" id="cases-grid"></div>
+
+      <div class="age-note" id="age-note"></div>
+
+      <div class="alert-box">
+        <strong id="dont-label"></strong>
+        <div id="dont-text"></div>
+      </div>
+
+      <div class="poster-box" id="poster-box" style="display:none;">
+        <img id="poster-img" alt="" />
+        <div class="poster-caption" id="poster-caption"></div>
+      </div>
+
+      <h2 id="steps-heading"></h2>
+      <div class="steps-cards" id="steps-cards"></div>
+
+      <div class="actions-stack">
+        <a class="btn btn-call" id="call-btn" href="tel:9999"></a>
+        <button class="btn btn-help" id="help-btn" type="button" onclick="triggerSilentAlert()"></button>
+      </div>
+
+      <div class="flash-banner" id="flash-banner"></div>
+
+      <div class="acc-panel">
+        <div class="acc-title" id="acc-title"></div>
+        <div class="acc-desc" id="acc-desc"></div>
+        <div class="actions-stack" style="margin-bottom:0;">
+          <button class="btn btn-copy" id="copy-btn" type="button" onclick="copyHelpMessage()"></button>
+          <button class="btn btn-stop" id="stop-btn" type="button" onclick="stopAlert()"></button>
+        </div>
+        <div class="status-msg" id="status-msg"></div>
+      </div>
+
+      <div class="disclaimer" id="disclaimer"></div>
+    </div>
+  </div>
+
+  <script>
+    // 1) صور المخططات الكاملة لكل حالة (اختياري - ضعيها في مجلد images/)
+    const POSTER_PATHS = {
+      hyper: "images/hyperglycemia.jpg",
+      high_bp: "images/high-bp.jpg",
+      low_bp: "images/low-bp.jpg",
+      anemia: "images/anemia.jpg",
+      fainting: "images/unconscious.jpg",
+      drowning: "images/drowning.jpg"
+    };
+
+    // 2) صور الخطوات الفردية (اختياري - في حال عدم توفرها يظهر SVG بديل تلقائيًا)
+    const PHOTO_PATHS = {
+      check: "images/check-breathing.jpg",
+      recovery: "images/recovery-position.jpg",
+      cpr: "images/cpr.jpg",
+      sugar: "images/glucose.jpg",
+      legs: "images/elevate-legs.jpg",
+      sit: "images/upright-sitting.jpg",
+      inhaler: "images/inhaler.jpg",
+      backblow: "images/back-blows.jpg",
+      thrust: "images/abdominal-thrusts.jpg",
+      bleed: "images/direct-pressure.jpg",
+      stab: "images/stabilize-object.jpg",
+      seizure: "images/seizure-care.jpg",
+      drown: "images/drowning-rescue.jpg"
+    };
+
+    const FALLBACK_SVG = {
+      check: `<svg width="150" height="102" viewBox="0 0 150 102"><rect width="150" height="102" rx="10" fill="#e6f4f1"/><circle cx="48" cy="52" r="14" fill="#0f766e"/><path d="M64 56 H122 L106 74 H78 Z" fill="#1e293b"/></svg>`,
+      recovery: `<svg width="150" height="102" viewBox="0 0 150 102"><rect width="150" height="102" rx="10" fill="#e0f2fe"/><circle cx="38" cy="58" r="12" fill="#0369a1"/><path d="M50 60 Q82 48 118 68" fill="none" stroke="#0369a1" stroke-width="10" stroke-linecap="round"/></svg>`,
+      cpr: `<svg width="150" height="102" viewBox="0 0 150 102"><rect width="150" height="102" rx="10" fill="#fee2e2"/><rect x="26" y="62" width="98" height="16" rx="8" fill="#334155"/><path d="M75 20 V54" stroke="#dc2626" stroke-width="8" stroke-linecap="round"/></svg>`,
+      sugar: `<svg width="150" height="102" viewBox="0 0 150 102"><rect width="150" height="102" rx="10" fill="#fef3c7"/><rect x="52" y="24" width="46" height="56" rx="9" fill="#f59e0b"/></svg>`,
+      legs: `<svg width="150" height="102" viewBox="0 0 150 102"><rect width="150" height="102" rx="10" fill="#ede9fe"/><circle cx="34" cy="70" r="10" fill="#5b21b6"/><path d="M44 72 H86 L124 32" fill="none" stroke="#5b21b6" stroke-width="9" stroke-linecap="round"/></svg>`,
+      sit: `<svg width="150" height="102" viewBox="0 0 150 102"><rect width="150" height="102" rx="10" fill="#f0fdf4"/><circle cx="72" cy="36" r="10" fill="#16a34a"/><path d="M72 48 V74 H100" fill="none" stroke="#16a34a" stroke-width="9" stroke-linecap="round"/></svg>`,
+      inhaler: `<svg width="150" height="102" viewBox="0 0 150 102"><rect width="150" height="102" rx="10" fill="#ecfeff"/><rect x="56" y="28" width="34" height="48" rx="7" fill="#0891b2"/></svg>`,
+      backblow: `<svg width="150" height="102" viewBox="0 0 150 102"><rect width="150" height="102" rx="10" fill="#fff1f2"/><circle cx="96" cy="36" r="12" fill="#be123c"/><path d="M90 50 L60 76" stroke="#be123c" stroke-width="10" stroke-linecap="round"/></svg>`,
+      thrust: `<svg width="150" height="102" viewBox="0 0 150 102"><rect width="150" height="102" rx="10" fill="#fef2f2"/><circle cx="75" cy="28" r="10" fill="#991b1b"/><rect x="58" y="42" width="34" height="42" rx="10" fill="#dc2626"/></svg>`,
+      bleed: `<svg width="150" height="102" viewBox="0 0 150 102"><rect width="150" height="102" rx="10" fill="#ffe4e6"/><circle cx="75" cy="54" r="24" fill="#e11d48"/></svg>`,
+      stab: `<svg width="150" height="102" viewBox="0 0 150 102"><rect width="150" height="102" rx="10" fill="#fff7ed"/><circle cx="75" cy="54" r="22" fill="#ea580c"/></svg>`,
+      seizure: `<svg width="150" height="102" viewBox="0 0 150 102"><rect width="150" height="102" rx="10" fill="#f1f5f9"/><rect x="26" y="64" width="98" height="18" rx="9" fill="#64748b"/></svg>`,
+      drown: `<svg width="150" height="102" viewBox="0 0 150 102"><rect width="150" height="102" rx="10" fill="#dbeafe"/><path d="M8 72 Q42 58 75 72 T142 72 V98 H8 Z" fill="#3b82f6"/></svg>`
+    };
+
+    const AGES = {
+      ar: {
+        infant: { label: "رضيع (< 1 سنة)", note: "رضيع: لا تضغطي على البطن أبدًا. استخدمي إصبعين في منتصف الصدر وأسندي الرقبة بلطف." },
+        child: { label: "طفل (1–12 سنة)", note: "طفل: خفّفي القوة بما يناسب حجمه، واستخدمي المباعد مع البخاخ إن توفر، واتصلي بـ 9999 مبكرًا." },
+        adult: { label: "بالغ (13+ سنة)", note: "بالغ: طبّقي الخطوات القياسية مع التحقق المستمر من التنفس والوعي حتى وصول الإسعاف." },
+        elderly: { label: "كبار السن (65+)", note: "كبار السن: العظام والجلد أكثر هشاشة؛ تجنّبي الضغط العنيف المباشر على الأضلاع أو تحريك المفاصل بقوة." }
+      },
+      en: {
+        infant: { label: "Infant (< 1 yr)", note: "Infant: Never perform abdominal thrusts. Use 2 fingers on the chest center and support the neck." },
+        child: { label: "Child (1–12 yrs)", note: "Child: Scale pressure gently to body size, use a spacer if available, and call 9999 early." },
+        adult: { label: "Adult (13+ yrs)", note: "Adult: Follow standard steps while continuously monitoring breathing and responsiveness." },
+        elderly: { label: "Elderly (65+)", note: "Elderly: Higher bone and skin fragility; avoid excessive force on ribs or joints." }
+      }
+    };
+
+    // 11 حالة إسعافية كاملة مع شرح مفصل مخصص حسب العمر
+    const DATA = {
+      ar: {
+        dir: "rtl",
+        badge: "بطاقة إسعاف أولي NFC — 11 حالة",
+        meta: "الطوارئ: <strong>9999</strong> | دليل ميداني مباشر حسب الفئة العمرية",
+        ageLabel: "1. اختر الفئة العمرية:",
+        caseLabel: "2. اختر الحالة الإسعافية (11 حالة):",
+        dontLabel: "ممنوع تمامًا:",
+        posterCaption: "مخطط مرجعي للحالة (يظهر تلقائيًا عند وضع صورته في مجلد images/).",
+        stepsHeading: "الشرح المفصل والخطوات الدقيقة",
+        callBtn: "اتصال طوارئ (9999)",
+        helpBtn: "نداء طوارئ صامت (وميض + اهتزاز)",
+        flashBanner: "🚨 نداء طوارئ صامت — الشخص لا يستطيع التحدث أو السمع، يرجى المساعدة والاتصال بـ 9999 🚨",
+        accTitle: "ذوو الإعاقة السمعية والنطقية",
+        accDesc: "إذا كان المصاب لا يتكلم أو لا يسمع: استخدمي نداء الطوارئ الصامت أو انسخي رسالة الاستغاثة مع الموقع ليقرأها المسعفون أو المارة.",
+        copyBtn: "نسخ رسالة استغاثة + الموقع",
+        stopBtn: "إيقاف التنبيه",
+        copied: "تم نسخ رسالة الاستغاثة مع رابط الموقع.",
+        copiedNoGeo: "تم نسخ رسالة الاستغاثة (بدون GPS).",
+        disclaimer: "إشعار طبي تعليمي: هذا الدليل إسعافي أولي ولا يغني عن الاتصال بالإسعاف (9999) أو التقييم الطبي المتخصص.",
+        cases: {
+          choking: {
+            label: "الشرقة / الاختناق",
+            title: "الشرقة والاختناق",
+            dont: "لا تُدخلي أصابعكِ عشوائيًا داخل الفم لإخراج الجسم ما لم يكن ظاهرًا وممكن الإمساك به بأمان، ولا تضغطي على بطن الرضيع.",
+            byAge: {
+              infant: [
+                { art: "backblow", title: "ضربات بين الكتفين على الساعد", desc: "ضعي الرضيع على ساعدكِ ورأسه أخفض من صدره، ووجّهي حتى 5 ضربات لطيفة بين لوحي الكتف." },
+                { art: "thrust", title: "ضغطات صدرية بإصبعين", desc: "اقلبيه بحذر على ظهره مع إسناد الرقبة، ونفّذي ضغطتين في منتصف الصدر بالتناوب مع الضربات." },
+                { art: "cpr", title: "التصعيد عند فقدان الوعي", desc: "إذا فقد الوعي أو توقف التنفس، اتصلي بـ 9999 وابدئي الإنعاش القلبي الرئوي للرضع." }
+              ],
+              child: [
+                { art: "backblow", title: "5 ضربات بين الكتفين", desc: "أميلي الطفل للأمام ووجّهي حتى 5 ضربات متوازنة بين لوحي الكتف." },
+                { art: "thrust", title: "ضغطات بطنية خفيفة", desc: "إذا استمر الانسداد وهو واعٍ، نفّذي ضغطات بطنية متناسبة مع حجمه." },
+                { art: "cpr", title: "الإغماء وطلب الإسعاف", desc: "اتصلي بـ 9999 فورًا وابدئي الإنعاش إذا فقد الوعي." }
+              ],
+              adult: [
+                { art: "backblow", title: "5 ضربات ظهرية", desc: "اجعلي المصاب ينحني للأمام ووجّهي 5 ضربات حازمة بين لوحي الكتف." },
+                { art: "thrust", title: "مناورة هيمليك (ضغطات بطنية)", desc: "قفي خلفه وضعي قبضتكِ فوق السرة قليلًا واسحبي للداخل وللأعلى بالتناوب مع ضربات الظهر." },
+                { art: "cpr", title: "الإنعاش القلبي الرئوي", desc: "عند فقدان الوعي، اطلبي 9999 وابدئي 30 ضغطة : نفَسان إنقاذيان." }
+              ],
+              elderly: [
+                { art: "backblow", title: "ضربات ظهرية مضبوطة", desc: "وجّهي ضربات بين لوحي الكتف بحذر لتفادي إجهاد العمود الفقري." },
+                { art: "thrust", title: "بدائل الضغط الآمنة", desc: "تجنّبي الضغط العنيف على الأضلاع الهشة؛ اطلبي المساعدة مبكرًا إذا لم يخرج الجسم." },
+                { art: "cpr", title: "الإنعاش و9999", desc: "اتصلي بـ 9999 فورًا وابدئي الإنعاش عند توقف التنفس." }
+              ]
+            }
+          },
+          seizure: {
+            label: "التشنجات / الصرع",
+            title: "نوبة تشنج أو صرع",
+            dont: "لا تقيّدي حركة المصاب بقوة ولا تضعي أي شيء داخل فمه.",
+            byAge: {
+              infant: [
+                { art: "seizure", title: "حماية الرأس والمجرى", desc: "أبعدي الأجسام الصلبة، ضعي الرضيع على جنبه أو مائلًا برفق، وراقبي التنفس." },
+                { art: "check", title: "توقيت النوبة والحرارة", desc: "سجّلي مدة التشنج؛ اتصلي بـ 9999 فورًا إذا استمرت أو رافقها ازرقاق." },
+                { art: "recovery", title: "المتابعة بعد النوبة", desc: "أبقيه دافئًا ومراقبًا حتى تقييم الطبيب." }
+              ],
+              child: [
+                { art: "seizure", title: "تأمين المحيط", desc: "أزيلي الألعاب أو الحواف الحادة وضعِ وسادة ناعمة تحت الرأس." },
+                { art: "check", title: "مراقبة المدة", desc: "اتصلي بـ 9999 إذا تجاوزت النوبة 5 دقائق أو تكررت دون استعادة الوعي." },
+                { art: "recovery", title: "وضعية الإفاقة", desc: "اقلبيه على جنبه بعد انتهاء التشنج." }
+              ],
+              adult: [
+                { art: "seizure", title: "حماية الرأس والرقبة", desc: "فكّي الياقات الضيقة وأبعدي الأثاث دون تقييد الجسم." },
+                { art: "check", title: "حساب الوقت", desc: "اطلبي 9999 إذا استمرت أكثر من 5 دقائق أو حدثت إصابة أثناء السقوط." },
+                { art: "recovery", title: "وضعية الإفاقة", desc: "ضعيه في وضعية الإفاقة بعد توقف التشنج وتحققي من التنفس." }
+              ],
+              elderly: [
+                { art: "seizure", title: "تأمين السقوط", desc: "احمي الرأس والوركين بوسائد لينة لتجنّب الكسور." },
+                { art: "check", title: "الاستدعاء المبكر", desc: "اتصلي بـ 9999 مبكرًا لأن التشنجات لدى كبار السن قد تشير لسبب وعائي أو دوائي." },
+                { art: "recovery", title: "مراقبة التنفس", desc: "ثبّتيه على جنبه بلطف بعد النوبة." }
+              ]
+            }
+          },
+          asthma: {
+            label: "الربو",
+            title: "نوبة ربو وضيق تنفس",
+            dont: "لا تجعلي المصاب يستلقي على ظهره أثناء نوبة الربو.",
+            byAge: {
+              infant: [
+                { art: "sit", title: "وضعية مريحة للصدر", desc: "احملي الرضيع بوضعية شبه قائمة أو مسنودة وراقبي سرعة التنفس." },
+                { art: "inhaler", title: "البخاخ بقناع الرضع", desc: "استخدمي البخاخ مع المباعد والقناع المخصص للرضع فقط حسب وصفة الطبيب." },
+                { art: "check", title: "اتصال فوري بـ 9999", desc: "اطلبي الإسعاف عند انخفاض الصدر الشديد أو ازرقاق الشفاه." }
+              ],
+              child: [
+                { art: "sit", title: "الجلوس للأمام", desc: "أجلسيه مستقيمًا مع ميل خفيف للأمام لتسهيل التنفس." },
+                { art: "inhaler", title: "بخاخ الإسعاف + المباعد", desc: "ساعديه على أخذ الجرعة الإسعافية وفق خطة العلاج." },
+                { art: "check", title: "التصعيد لـ 9999", desc: "اتصلي بـ 9999 إذا لم يتحسن أو تعذّر إكمال الجمل." }
+              ],
+              adult: [
+                { art: "sit", title: "الجلوس والهدوء", desc: "أجلسيه في مكان مهوّى وخفّفي الملابس الضيقة." },
+                { art: "inhaler", title: "استخدام البخاخ", desc: "ساعديه في استخدام بخاخ الإسعاف والمتابعة كل بضع دقائق." },
+                { art: "check", title: "طلب الإسعاف", desc: "اتصلي بـ 9999 عند استمرار الصفير الشديد أو الإرهاق." }
+              ],
+              elderly: [
+                { art: "sit", title: "دعم الظهر والجلوس", desc: "أسندي الظهر جيدًا وراقبي علامات الإجهاد القلبي." },
+                { art: "inhaler", title: "البخاخ الموصوف", desc: "تأكدي من صحة استخدام البخاخ دون تجاوز الخطة." },
+                { art: "check", title: "تصعيد سريع", desc: "اطلبي 9999 مبكرًا عند أي تغير في الوعي أو اللون." }
+              ]
+            }
+          },
+          wounds: {
+            label: "الجروح والنزيف",
+            title: "الجروح والنزيف الشديد",
+            dont: "لا تضعي مواد عشوائية على الجرح ولا تشدي رباطًا ضاغطًا جدًا دون تدريب.",
+            byAge: {
+              infant: [
+                { art: "bleed", title: "ضغط لطيف ومباشر", desc: "اضغطي بشاش معقم بلطف على الجرح مع الحفاظ على دفء الرضيع." },
+                { art: "check", title: "تجنّب التبريد المفرط", desc: "غطّي المناطق غير المصابة." },
+                { art: "recovery", title: "طوارئ 9999", desc: "اتصلي بـ 9999 لأي نزيف مستمر أو عميق." }
+              ],
+              child: [
+                { art: "bleed", title: "الضغط المباشر", desc: "اضغطي بقطعة شاش نظيفة وطمئني الطفل." },
+                { art: "check", title: "التنظيف والتغطية", desc: "اشطفي الجروح السطحية بماء جارٍ ثم غطّيها." },
+                { art: "recovery", title: "متابعة النزيف", desc: "اطلبي 9999 إذا لم يتوقف النزيف." }
+              ],
+              adult: [
+                { art: "bleed", title: "ضغط مباشر ثابت", desc: "اضغطي بقوة وثبات بضماد نظيف؛ أضيفي طبقة أخرى إذا تشبعت دون نزع الأولى." },
+                { art: "check", title: "تقييم الصدمة", desc: "راقبي الدوخة أو شحوب الجلد." },
+                { art: "recovery", title: "اتصال بـ 9999", desc: "اطلبي الإسعاف للنزيف الغزير أو الجروح العميقة." }
+              ],
+              elderly: [
+                { art: "bleed", title: "ضغط متوازن", desc: "اضغطي بضماد ناعم لتجنّب تمزق الجلد الرقيق." },
+                { art: "check", title: "مراجعة مميعات الدم", desc: "أخبري المسعفين إن كان يستخدم مميعات دم." },
+                { art: "recovery", title: "طوارئ 9999", desc: "اطلبي الإسعاف مبكرًا عند استمرار النزيف." }
+              ]
+            }
+          },
+          stabbing: {
+            label: "الأجسام المخترقة",
+            title: "إصابة طعن أو جسم مخترق",
+            dont: "لا تنزعي السكين أو الجسم المغروس أبدًا؛ نزعه قد يسبب نزيفًا مميتًا.",
+            byAge: {
+              infant: [
+                { art: "check", title: "الاتصال بـ 9999 فورًا", desc: "أبقِ الرضيع ثابتًا قدر الإمكان واطلبي الإسعاف." },
+                { art: "stab", title: "تثبيت لطيف حول الجسم", desc: "ضعي شاشًا معقمًا حوله دون ضغط مباشر عليه." },
+                { art: "recovery", title: "مراقبة التنفس", desc: "راقبي الاستجابة حتى وصول المسعفين." }
+              ],
+              child: [
+                { art: "check", title: "تهدئة الطفل والاتصال", desc: "اطلبي 9999 وامنعي حركة الطفل." },
+                { art: "stab", title: "حشوة تثبيت", desc: "ثبّتي الجسم بلفائف أو شاش نظيف من الجوانب." },
+                { art: "recovery", title: "الوقاية من الصدمة", desc: "غطّيه ببطانية خفيفة." }
+              ],
+              adult: [
+                { art: "check", title: "تأمين المكان و9999", desc: "أبعدي الخطر واتصلي بالإسعاف فورًا." },
+                { art: "stab", title: "تثبيت الجسم المغروس", desc: "ضعِي ضمادات حول قاعدة الجسم لتقليل حركته." },
+                { art: "recovery", title: "مراقبة التنفس والوعي", desc: "لا تعطي سوائل أو طعامًا." }
+              ],
+              elderly: [
+                { art: "check", title: "استدعاء فوري", desc: "اطلبي 9999 فورًا وتجنّبي أي تحريك قسري." },
+                { art: "stab", title: "تثبيت حذر", desc: "ثبّتي الجسم برفق دون ضغط على الأضلاع." },
+                { art: "recovery", title: "مراقبة الصدمة", desc: "حافظي على الدفء والتنفس." }
+              ]
+            }
+          },
+          hyper: {
+            label: "ارتفاع السكر",
+            title: "ارتفاع السكر (Hyperglycemia)",
+            dont: "لا تعطي جرعة أنسولين إضافية عشوائية، ولا تعطي سوائل لشخص نعسان جدًا أو فاقد للوعي.",
+            byAge: {
+              infant: [
+                { art: "check", title: "فحص الوعي والعلامات", desc: "راقبي الخمول الشديد، التنفس السريع، جفاف الفم، أو القيء." },
+                { art: "sugar", title: "السوائل والمتابعة الطبية", desc: "إذا كان يقظًا وقادرًا على البلع، قدّمي الرضعات الموصوفة فقط." },
+                { art: "recovery", title: "الطوارئ و9999", desc: "اتصلي بـ 9999 فورًا عند القيء، رائحة الفاكهة، أو اللهث." }
+              ],
+              child: [
+                { art: "check", title: "فحص السكر والوعي", desc: "قيسي السكر إن توفر ولاحظي العطش أو الغثيان." },
+                { art: "sugar", title: "شرب الماء فقط", desc: "أعطي رشفات ماء عادي فقط إذا كان واعيًا، وتجنّبي السكريات." },
+                { art: "recovery", title: "التصعيد لـ 9999", desc: "اتصلي بـ 9999 عند ألم البطن أو التشوش؛ وضعية الإفاقة إن أُغمي عليه." }
+              ],
+              adult: [
+                { art: "sit", title: "التحقق والراحة", desc: "أجلسيه في مكان هادئ وراقبي زغللة النظر أو الجفاف." },
+                { art: "sugar", title: "الماء والخطة الموصوفة", desc: "شجّعيه على شرب الماء إن كان واعيًا والتزمي بخطة الأنسولين الموصوفة فقط." },
+                { art: "recovery", title: "الطوارئ و9999", desc: "اتصلي بـ 9999 عند علامات الحماض الكيتوني أو فقدان الوعي." }
+              ],
+              elderly: [
+                { art: "check", title: "مراقبة الجفاف والضغط", desc: "تحققي من الوعي والدوخة وتجنّبي النهوض السريع." },
+                { art: "sugar", title: "ترطيب حذر", desc: "قدّمي ماءً إذا كان واعيًا تمامًا وقادرًا على البلع." },
+                { art: "recovery", title: "اتصال مبكر بـ 9999", desc: "لا تتركيه وحده عند ارتفاع القراءات أو تغير السلوك." }
+              ]
+            }
+          },
+          high_bp: {
+            label: "ارتفاع الضغط",
+            title: "ارتفاع ضغط الدم (Hypertension)",
+            dont: "لا تعطي أي دواء ضغط غير موصوف أو جرعات إضافية دون طبيب.",
+            byAge: {
+              infant: [
+                { art: "sit", title: "الهدوء وفحص الأعراض", desc: "أبقِ الرضيع في مكان هادئ وراقبي التهيج الشديد أو التعرق." },
+                { art: "check", title: "الاتصال بالطبيب أو الطوارئ", desc: "تواصلي مع طبيب الأطفال أو 9999 فورًا." },
+                { art: "recovery", title: "طوارئ 9999", desc: "اطلبي 9999 عند التشنجات أو القيء أو صعوبة التنفس." }
+              ],
+              child: [
+                { art: "sit", title: "الراحة في مكان هادئ", desc: "أجلسيه في مكان بارد وفكّي الملابس الضيقة." },
+                { art: "check", title: "التحقق من الأعراض والقياس", desc: "قيسي الضغط بسوار مناسب للأطفال إن توفر ولاحظي الصداع." },
+                { art: "recovery", title: "الطوارئ عند المضاعفات", desc: "اتصلي بـ 9999 عند ألم الصدر أو القيء أو التشوش." }
+              ],
+              adult: [
+                { art: "sit", title: "الجلوس المريح والهدوء", desc: "أجلسيه مسنود الظهر وخفّفي الأحزمة والياقات مع تنفس بطيء." },
+                { art: "check", title: "قياس الضغط والأدوية", desc: "قيسي الضغط بعد 5 دقائق راحة وتحققي من أدويته الموصوفة." },
+                { art: "recovery", title: "الطوارئ فورًا (9999)", desc: "اتصلي بـ 9999 عند الصداع الشديد، ألم الصدر، ضيق النفس، أو تنميل الوجه." }
+              ],
+              elderly: [
+                { art: "sit", title: "جلوس آمن دون إجهاد", desc: "تجنّبي الوقوف المفاجئ وراقبي علامات السكتة." },
+                { art: "check", title: "مراجعة الخطة الدوائية", desc: "لا تغيّري جرعات الضغط دون إشراف طبي." },
+                { art: "recovery", title: "اتصال فوري بـ 9999", desc: "اطلبي الإسعاف لأي تغير في الكلام أو الرؤية أو الوعي." }
+              ]
+            }
+          },
+          low_bp: {
+            label: "انخفاض الضغط",
+            title: "انخفاض ضغط الدم (Hypotension)",
+            dont: "لا تجبري المصاب على الوقوف أو المشي المفاجئ، ولا تعطي سوائل لفاقد الوعي.",
+            byAge: {
+              infant: [
+                { art: "check", title: "فحص الوعي والدفء", desc: "راقبي الخمول أو برودة الجلد وحافظي على دفئه دون هز." },
+                { art: "legs", title: "وضعية آمنة وسوائل", desc: "أبقِ الرضيع مستلقيًا أو مائلًا قليلًا؛ رضعات صغيرة موصوفة فقط إن كان يقظًا." },
+                { art: "recovery", title: "الطوارئ و9999", desc: "اتصلي بـ 9999 عند الإغماء أو ضعف النبض أو شحوب الجلد." }
+              ],
+              child: [
+                { art: "legs", title: "الاستلقاء ورفع القدمين", desc: "اجعليه يستلقي على ظهره وارفعي قدميه برفق (20–30 سم)." },
+                { art: "check", title: "التهدئة والماء إن أمكن", desc: "فكّي الملابس الضيقة وأعطي رشفات ماء فقط إذا كان واعيًا." },
+                { art: "recovery", title: "التصعيد لـ 9999", desc: "اتصلي بـ 9999 إذا استمرت الدوخة؛ وضعية الإفاقة إن أُغمي عليه." }
+              ],
+              adult: [
+                { art: "legs", title: "الاستلقاء ورفع الساقين", desc: "استلقاء فوري ورفع الساقين ~30 سم مع تخفيف الأحزمة." },
+                { art: "check", title: "السوائل والقياس", desc: "ماء أو محلول إماهة إن كان واعيًا مع قياس الضغط." },
+                { art: "recovery", title: "الطوارئ و9999", desc: "اتصلي بـ 9999 عند ألم الصدر، الإغماء المطوّل، أو الصدمة." }
+              ],
+              elderly: [
+                { art: "legs", title: "رفع حذر للساقين", desc: "ارفعي الساقين برفق لتجنّب آلام المفاصل أو الظهر." },
+                { art: "check", title: "الانتقال التدريجي", desc: "تجنّبي النهوض السريع وراقبي الدوخة." },
+                { art: "recovery", title: "اتصال فوري بـ 9999", desc: "اطلبي الإسعاف عند استمرار الهبوط أو التشوش." }
+              ]
+            }
+          },
+          anemia: {
+            label: "نقص الدم",
+            title: "نقص الدم / فقر الدم الحاد",
+            dont: "لا تعطي مكملات حديد غير موصوفة ولا تجبري المصاب على الوقوف المفاجئ.",
+            byAge: {
+              infant: [
+                { art: "check", title: "فحص الشحوب والنشاط", desc: "راقبي شحوب الجلد والشفاه، الخمول، أو ضعف الرضاعة." },
+                { art: "sit", title: "الراحة والدفء", desc: "أبقِ الرضيع دافئًا ومرتاحًا دون حركات مفاجئة." },
+                { art: "recovery", title: "الطوارئ و9999", desc: "اتصلي بـ 9999 عند الإغماء أو ضيق التنفس أو النزيف." }
+              ],
+              child: [
+                { art: "legs", title: "الاستلقاء والهدوء", desc: "استلقاء مريح وفكّ الملابس الضيقة لتفادي السقوط." },
+                { art: "bleed", title: "فحص النزيف والترطيب", desc: "تحققي من أي نزيف ظاهر وقدّمي رشفات ماء إن كان واعيًا." },
+                { art: "recovery", title: "التصعيد لـ 9999", desc: "اتصلي بـ 9999 عند ألم الصدر أو الدوخة الشديدة." }
+              ],
+              adult: [
+                { art: "legs", title: "الاستلقاء ورفع الساقين", desc: "استلقاء على الظهر ورفع الساقين ~30 سم إن لم توجد إصابة ظهر." },
+                { art: "bleed", title: "التقييم والأدوية الموصوفة", desc: "اضغطي على أي نزيف خارجي والتزمي بخطة الحديد الموصوفة فقط." },
+                { art: "recovery", title: "الطوارئ و9999", desc: "اتصلي بـ 9999 عند ضيق النفس، ألم الصدر، أو الإغماء." }
+              ],
+              elderly: [
+                { art: "legs", title: "تحريك حذر", desc: "تجنّبي إجهاد المفاصل أو كدمات الجلد الهش." },
+                { art: "check", title: "مراقبة التنفس", desc: "راقبي الوعي والنبض باستمرار." },
+                { art: "recovery", title: "اتصال فوري بـ 9999", desc: "اطلبي الإسعاف لأي علامات صدمة أو شحوب حاد." }
+              ]
+            }
+          },
+          fainting: {
+            label: "فقدان الوعي",
+            title: "فقدان الوعي (سبب غير معروف)",
+            dont: "لا تعطي ماءً أو طعامًا أو دواءً، ولا تهزي المصاب بعنف، ولا تحرّكي الرقبة عند اشتباه إصابة.",
+            byAge: {
+              infant: [
+                { art: "check", title: "فحص الاستجابة والتنفس", desc: "اضغطي بلطف على باطن القدم وراقبي الصدر حتى 10 ثوانٍ." },
+                { art: "recovery", title: "الاتصال بـ 9999 وفتح المجرى", desc: "اطلبي 9999 وارفعي الذقن بلطف دون إمالة مفرطة." },
+                { art: "cpr", title: "وضعية آمنة أو الإنعاش", desc: "وضعية إفاقة إن كان يتنفس، أو إنعاش قلبي رئوي للرضع إن لم يتنفس." }
+              ],
+              child: [
+                { art: "check", title: "فحص الوعي والتنفس", desc: "هزّي الكتفين بلطف وتحققي من التنفس خلال 10 ثوانٍ." },
+                { art: "recovery", title: "الاتصال بـ 9999 فورًا", desc: "اطلبي 9999 وجهّزي جهاز AED إن توفر." },
+                { art: "cpr", title: "وضعية الإفاقة أو الإنعاش", desc: "إفاقة على الجانب إن كان يتنفس، أو إنعاش (30 : 2) إن لم يتنفس." }
+              ],
+              adult: [
+                { art: "check", title: "تأمين المكان وفحص الوعي", desc: "تأكدي من الأمان، هزّي الكتفين بحزم، وراقبي التنفس 10 ثوانٍ." },
+                { art: "recovery", title: "الاتصال بـ 9999 وجهاز AED", desc: "اطلبي الإسعاف وجهاز AED وفكّي الملابس الضيقة." },
+                { art: "cpr", title: "وضعية الإفاقة أو الإنعاش", desc: "إفاقة إن كان يتنفس طبيعيًا، أو إنعاش فوري إن غاب التنفس." }
+              ],
+              elderly: [
+                { art: "check", title: "فحص حذر للوعي", desc: "تجنّبي التدوير العنيف للرقبة أو المفاصل." },
+                { art: "recovery", title: "اتصال فوري بـ 9999", desc: "اطلبي الإسعاف وراقبي التنفس والنبض." },
+                { art: "cpr", title: "إفاقة أو إنعاش", desc: "طبّقي الإفاقة أو الإنعاش حسب وجود التنفس." }
+              ]
+            }
+          },
+          drowning: {
+            label: "الغرق",
+            title: "الغرق والإنقاذ المائي",
+            dont: "لا تعرّضي نفسكِ لخطر السباحة دون وسيلة إنقاذ آمنة، ولا تهزّي المصاب رأسًا على عقب.",
+            byAge: {
+              infant: [
+                { art: "drown", title: "الإخراج الآمن والاتصال", desc: "أخرجي الرضيع من الماء فورًا واطلبي 9999." },
+                { art: "check", title: "فحص التنفس والمجرى", desc: "ضعيه على سطح صلب، نشّفيه، وراقبي التنفس حتى 10 ثوانٍ." },
+                { art: "cpr", title: "الإنعاش أو الإفاقة", desc: "5 نفَسات إنقاذية ثم إنعاش إن لم يتنفس؛ إفاقة وتدفئة إن كان يتنفس." }
+              ],
+              child: [
+                { art: "drown", title: "الإنقاذ والاتصال بـ 9999", desc: "أنقذيه بأمان واطلبي 9999 وجهاز AED." },
+                { art: "check", title: "فحص الوعي والتدفئة", desc: "انزعي الملابس المبللة وغطّيه لتجنّب انخفاض الحرارة." },
+                { art: "cpr", title: "الإنعاش أو الإفاقة", desc: "إنعاش (30 : 2) إن لم يتنفس؛ إفاقة على الجانب إن كان يتنفس." }
+              ],
+              adult: [
+                { art: "drown", title: "تأمين الإنقاذ و9999", desc: "إخراج إلى أرض مستوية، اتصال بـ 9999، وتجهيز AED." },
+                { art: "check", title: "فتح المجرى وفحص التنفس", desc: "انتبهي لإصابات الرقبة عند الغطس وراقبي التنفس 10 ثوانٍ." },
+                { art: "cpr", title: "الإنعاش أو الإفاقة", desc: "إنعاش فوري إن لم يتنفس؛ إفاقة ومراقبة مستمرة إن كان يتنفس." }
+              ],
+              elderly: [
+                { art: "drown", title: "إخراج وتدفئة سريعة", desc: "تجنّبي إجهاد المفاصل أثناء الإخراج وغطّيه ببطانية جافة." },
+                { art: "check", title: "مراقبة التنفس", desc: "راقبي مضاعفات التنفس المتأخرة حتى بعد الإفاقة." },
+                { art: "cpr", title: "طوارئ 9999", desc: "استمري في الإنعاش أو المراقبة حتى وصول الإسعاف." }
+              ]
+            }
+          }
+        }
+      },
+      en: {
+        dir: "ltr",
+        badge: "NFC Emergency First-Aid Card — 11 Cases",
+        meta: "Emergency: <strong>9999</strong> | Age-specific field guidance",
+        ageLabel: "1. Select Age Group:",
+        caseLabel: "2. Select Emergency Condition (11 Cases):",
+        dontLabel: "DO NOT:",
+        posterCaption: "Reference poster (displays automatically when placed in images/).",
+        stepsHeading: "Detailed Explanation & Step-by-Step Guide",
+        callBtn: "Call Emergency (9999)",
+        helpBtn: "Silent Help Alert (Flash + Vibrate)",
+        flashBanner: "🚨 SILENT EMERGENCY — Person cannot speak/hear. Assist & call 9999 🚨",
+        accTitle: "Deaf / Mute Accessibility",
+        accDesc: "If the person cannot speak or hear: use the Silent Help Alert or copy the alert message with location.",
+        copyBtn: "Copy Alert + Location",
+        stopBtn: "Stop Alert",
+        copied: "Alert message with location copied.",
+        copiedNoGeo: "Alert message copied (no GPS).",
+        disclaimer: "Educational first-aid notice: Does not replace calling 9999 or professional medical evaluation.",
+        cases: {
+          choking: {
+            label: "Choking",
+            title: "Choking / Airway Obstruction",
+            dont: "No blind finger sweeps; never perform abdominal thrusts on infants.",
+            byAge: {
+              infant: [
+                { art: "backblow", title: "Back Blows on Forearm", desc: "Head lower than chest; up to 5 gentle blows between shoulder blades." },
+                { art: "thrust", title: "2-Finger Chest Thrusts", desc: "Turn onto back supporting neck; 2 chest thrusts alternating with back blows." },
+                { art: "cpr", title: "If Unconscious", desc: "Call 9999 and begin infant CPR." }
+              ],
+              child: [
+                { art: "backblow", title: "5 Back Blows", desc: "Lean forward and deliver up to 5 blows." },
+                { art: "thrust", title: "Scaled Thrusts", desc: "Gentle abdominal thrusts if conscious." },
+                { art: "cpr", title: "If Unconscious", desc: "Call 9999 and start CPR." }
+              ],
+              adult: [
+                { art: "backblow", title: "5 Back Blows", desc: "Lean forward and deliver 5 firm blows." },
+                { art: "thrust", title: "Abdominal Thrusts", desc: "Alternate Heimlich thrusts with back blows." },
+                { art: "cpr", title: "Start CPR", desc: "Call 9999 and start 30:2 CPR if unresponsive." }
+              ],
+              elderly: [
+                { art: "backblow", title: "Controlled Back Blows", desc: "Avoid excessive spine strain." },
+                { art: "thrust", title: "Safe Alternatives", desc: "Avoid harsh rib pressure; escalate early." },
+                { art: "cpr", title: "CPR & 9999", desc: "Call 9999 and start CPR if not breathing." }
+              ]
+            }
+          },
+          seizure: {
+            label: "Seizure",
+            title: "Seizure / Convulsions",
+            dont: "Do not restrain movements or place anything in the mouth.",
+            byAge: {
+              infant: [
+                { art: "seizure", title: "Protect Head & Airway", desc: "Clear hard items; position gently on side." },
+                { art: "check", title: "Time & Fever Check", desc: "Call 9999 if prolonged or cyanotic." },
+                { art: "recovery", title: "Post-Seizure Care", desc: "Keep warm and monitor." }
+              ],
+              child: [
+                { art: "seizure", title: "Safe Surroundings", desc: "Pad under head; clear hazards." },
+                { art: "check", title: "Time Seizure", desc: "Call 9999 if >5 min or recurrent." },
+                { art: "recovery", title: "Recovery Position", desc: "Roll onto side once finished." }
+              ],
+              adult: [
+                { art: "seizure", title: "Protect Head & Neck", desc: "Loosen collars; do not restrain." },
+                { art: "check", title: "Time & Escalate", desc: "Call 9999 if >5 min or injured." },
+                { art: "recovery", title: "Recovery Position", desc: "Verify breathing on side." }
+              ],
+              elderly: [
+                { art: "seizure", title: "Fall Protection", desc: "Pad head and hips." },
+                { art: "check", title: "Early 9999", desc: "Call 9999 promptly for evaluation." },
+                { art: "recovery", title: "Airway Watch", desc: "Gentle recovery positioning." }
+              ]
+            }
+          },
+          asthma: {
+            label: "Asthma",
+            title: "Asthma Attack",
+            dont: "Never lay the person flat during an asthma attack.",
+            byAge: {
+              infant: [
+                { art: "sit", title: "Supported Upright Hold", desc: "Keep supported and watch breathing." },
+                { art: "inhaler", title: "Infant Spacer Mask", desc: "Use prescribed inhaler with mask." },
+                { art: "check", title: "Call 9999", desc: "For retractions or blue lips." }
+              ],
+              child: [
+                { art: "sit", title: "Forward Lean", desc: "Sit upright leaning slightly forward." },
+                { art: "inhaler", title: "Inhaler + Spacer", desc: "Assist per action plan." },
+                { art: "check", title: "Call 9999", desc: "If no relief or breathless." }
+              ],
+              adult: [
+                { art: "sit", title: "Upright Rest", desc: "Ventilated space; loosen tight gear." },
+                { art: "inhaler", title: "Rescue Inhaler", desc: "Assist with prescribed doses." },
+                { art: "check", title: "Call 9999", desc: "For severe wheeze or fatigue." }
+              ],
+              elderly: [
+                { art: "sit", title: "Back Support", desc: "Support upright; watch cardiac strain." },
+                { art: "inhaler", title: "Prescribed Plan", desc: "Follow inhaler protocol." },
+                { art: "check", title: "Early Escalation", desc: "Call 9999 for mental changes." }
+              ]
+            }
+          },
+          wounds: {
+            label: "Wounds",
+            title: "Wounds & Bleeding",
+            dont: "Avoid unverified substances or overly tight tourniquets without training.",
+            byAge: {
+              infant: [
+                { art: "bleed", title: "Gentle Pressure", desc: "Press softly with sterile gauze." },
+                { art: "check", title: "Keep Warm", desc: "Prevent hypothermia." },
+                { art: "recovery", title: "Call 9999", desc: "For ongoing or deep bleeding." }
+              ],
+              child: [
+                { art: "bleed", title: "Direct Pressure", desc: "Firm clean gauze and reassurance." },
+                { art: "check", title: "Clean & Cover", desc: "Rinse minor cuts and dress." },
+                { art: "recovery", title: "Escalate", desc: "Call 9999 if uncontrolled." }
+              ],
+              adult: [
+                { art: "bleed", title: "Firm Direct Pressure", desc: "Add layers if soaked; do not remove." },
+                { art: "check", title: "Shock Check", desc: "Watch pallor and dizziness." },
+                { art: "recovery", title: "Call 9999", desc: "For severe bleeding." }
+              ],
+              elderly: [
+                { art: "bleed", title: "Balanced Pressure", desc: "Protect fragile skin." },
+                { art: "check", title: "Blood Thinners", desc: "Inform EMS if anticoagulated." },
+                { art: "recovery", title: "Call 9999", desc: "Early EMS call." }
+              ]
+            }
+          },
+          stabbing: {
+            label: "Impaled Object",
+            title: "Stab / Penetrating Injury",
+            dont: "Never remove an impaled object.",
+            byAge: {
+              infant: [
+                { art: "check", title: "Call 9999", desc: "Keep infant still." },
+                { art: "stab", title: "Gentle Stabilization", desc: "Pack gauze around object." },
+                { art: "recovery", title: "Monitor", desc: "Watch breathing." }
+              ],
+              child: [
+                { art: "check", title: "Calm & Call 9999", desc: "Limit movement." },
+                { art: "stab", title: "Stabilize", desc: "Pad sides without pressing down." },
+                { art: "recovery", title: "Warmth", desc: "Prevent shock." }
+              ],
+              adult: [
+                { art: "check", title: "Scene & 9999", desc: "Clear hazards and call." },
+                { art: "stab", title: "Stabilize Base", desc: "Bulky dressings around object." },
+                { art: "recovery", title: "No Oral Intake", desc: "Monitor until EMS." }
+              ],
+              elderly: [
+                { art: "check", title: "Immediate 9999", desc: "Avoid forced movement." },
+                { art: "stab", title: "Careful Padding", desc: "Avoid rib pressure." },
+                { art: "recovery", title: "Shock Watch", desc: "Keep warm." }
+              ]
+            }
+          },
+          hyper: {
+            label: "High Sugar",
+            title: "Hyperglycemia (High Blood Sugar)",
+            dont: "Never give extra insulin blindly or fluids to an unresponsive person.",
+            byAge: {
+              infant: [
+                { art: "check", title: "Check Signs", desc: "Lethargy, fast breathing, vomiting." },
+                { art: "sugar", title: "Prescribed Feeds", desc: "Only if alert and swallowing." },
+                { art: "recovery", title: "Call 9999", desc: "Fruity breath, vomiting, panting." }
+              ],
+              child: [
+                { art: "check", title: "Glucose & Alertness", desc: "Check meter if available." },
+                { art: "sugar", title: "Water Only", desc: "Small sips if fully awake; no sugar." },
+                { art: "recovery", title: "Call 9999", desc: "DKA signs; recovery position if faint." }
+              ],
+              adult: [
+                { art: "sit", title: "Assess & Rest", desc: "Quiet ventilated seating." },
+                { art: "sugar", title: "Water & Plan", desc: "Hydrate if awake; follow prescribed plan." },
+                { art: "recovery", title: "Call 9999", desc: "For DKA or unconsciousness." }
+              ],
+              elderly: [
+                { art: "check", title: "Hydration & BP", desc: "Avoid abrupt standing." },
+                { art: "sugar", title: "Careful Sips", desc: "Only if fully alert." },
+                { art: "recovery", title: "Early 9999", desc: "Do not leave alone." }
+              ]
+            }
+          },
+          high_bp: {
+            label: "High BP",
+            title: "Hypertension (High Blood Pressure)",
+            dont: "Do not give unprescribed BP medications.",
+            byAge: {
+              infant: [
+                { art: "sit", title: "Calm & Signs", desc: "Quiet room; watch irritability." },
+                { art: "check", title: "Doctor / 9999", desc: "Contact pediatrician or 9999." },
+                { art: "recovery", title: "Call 9999", desc: "Seizures, vomiting, dyspnea." }
+              ],
+              child: [
+                { art: "sit", title: "Quiet Rest", desc: "Cool room; loosen clothing." },
+                { art: "check", title: "Symptoms & BP", desc: "Child cuff if available." },
+                { art: "recovery", title: "Call 9999", desc: "Chest pain or confusion." }
+              ],
+              adult: [
+                { art: "sit", title: "Upright Rest", desc: "Back support; slow breathing." },
+                { art: "check", title: "BP & Meds", desc: "Recheck after 5 min rest." },
+                { art: "recovery", title: "Call 9999", desc: "Severe headache, chest pain, stroke signs." }
+              ],
+              elderly: [
+                { art: "sit", title: "Safe Seating", desc: "Avoid sudden standing." },
+                { art: "check", title: "Medication Check", desc: "No unguided dose changes." },
+                { art: "recovery", title: "Call 9999", desc: "Speech or vision changes." }
+              ]
+            }
+          },
+          low_bp: {
+            label: "Low BP",
+            title: "Hypotension (Low Blood Pressure)",
+            dont: "Do not force standing; no fluids if unconscious.",
+            byAge: {
+              infant: [
+                { art: "check", title: "Alertness & Warmth", desc: "Keep warm; no shaking." },
+                { art: "legs", title: "Safe Position", desc: "Flat/slightly inclined; prescribed feeds." },
+                { art: "recovery", title: "Call 9999", desc: "Fainting, weak pulse, pallor." }
+              ],
+              child: [
+                { art: "legs", title: "Lie & Elevate", desc: "Raise feet 20–30 cm." },
+                { art: "check", title: "Calm & Water", desc: "Only if fully awake." },
+                { art: "recovery", title: "Call 9999", desc: "Persistent dizziness; recovery if faint." }
+              ],
+              adult: [
+                { art: "legs", title: "Elevate Legs", desc: "~30 cm; loosen belts." },
+                { art: "check", title: "Fluids & BP", desc: "Water/electrolytes if awake." },
+                { art: "recovery", title: "Call 9999", desc: "Chest pain or prolonged faint." }
+              ],
+              elderly: [
+                { art: "legs", title: "Gentle Elevation", desc: "Protect joints and back." },
+                { art: "check", title: "Gradual Moves", desc: "Monitor dizziness." },
+                { art: "recovery", title: "Call 9999", desc: "Persistent hypotension." }
+              ]
+            }
+          },
+          anemia: {
+            label: "Anemia",
+            title: "Anemia & Blood Loss Care",
+            dont: "No unprescribed iron; no sudden standing.",
+            byAge: {
+              infant: [
+                { art: "check", title: "Pallor & Activity", desc: "Check lips, skin, feeding." },
+                { art: "sit", title: "Rest & Warmth", desc: "Gentle support." },
+                { art: "recovery", title: "Call 9999", desc: "Fainting, dyspnea, bleeding." }
+              ],
+              child: [
+                { art: "legs", title: "Lie & Calm", desc: "Prevent falls." },
+                { art: "bleed", title: "Bleeding & Fluids", desc: "Sips of water if awake." },
+                { art: "recovery", title: "Call 9999", desc: "Chest pain or syncope." }
+              ],
+              adult: [
+                { art: "legs", title: "Elevate Legs", desc: "~30 cm if no spine trauma." },
+                { art: "bleed", title: "Assess & Plan", desc: "Pressure on bleeding; prescribed iron." },
+                { art: "recovery", title: "Call 9999", desc: "Dyspnea or syncope." }
+              ],
+              elderly: [
+                { art: "legs", title: "Careful Handling", desc: "Protect fragile skin." },
+                { art: "check", title: "Monitor", desc: "Watch breathing and pulse." },
+                { art: "recovery", title: "Call 9999", desc: "Shock signs." }
+              ]
+            }
+          },
+          fainting: {
+            label: "Unconscious",
+            title: "Unconscious Casualty (Unknown Cause)",
+            dont: "No food, fluids, or meds; no violent shaking.",
+            byAge: {
+              infant: [
+                { art: "check", title: "Response & Breathing", desc: "Tap foot; check up to 10s." },
+                { art: "recovery", title: "9999 & Airway", desc: "Neutral head position." },
+                { art: "cpr", title: "Recovery or CPR", desc: "Side if breathing; infant CPR if not." }
+              ],
+              child: [
+                { art: "check", title: "Response & Airway", desc: "Tap shoulders; check 10s." },
+                { art: "recovery", title: "Call 9999 & AED", desc: "Prepare firm surface." },
+                { art: "cpr", title: "Recovery or CPR", desc: "Side if breathing; 30:2 CPR if not." }
+              ],
+              adult: [
+                { art: "check", title: "Scene & Response", desc: "Firm tap; check breathing 10s." },
+                { art: "recovery", title: "Call 9999 & AED", desc: "Loosen tight clothing." },
+                { art: "cpr", title: "Recovery or CPR", desc: "Side if breathing; CPR if absent." }
+              ],
+              elderly: [
+                { art: "check", title: "Gentle Check", desc: "Avoid neck rotation." },
+                { art: "recovery", title: "Immediate 9999", desc: "Monitor pulse and breathing." },
+                { art: "cpr", title: "Recovery or CPR", desc: "Act per breathing status." }
+              ]
+            }
+          },
+          drowning: {
+            label: "Drowning",
+            title: "Drowning First Aid",
+            dont: "Never enter unsafe water without rescue gear; no upside-down shaking.",
+            byAge: {
+              infant: [
+                { art: "drown", title: "Safe Rescue & 9999", desc: "Remove immediately and call." },
+                { art: "check", title: "Airway & Breathing", desc: "Dry; check up to 10s." },
+                { art: "cpr", title: "CPR or Recovery", desc: "5 rescue breaths then CPR if not breathing." }
+              ],
+              child: [
+                { art: "drown", title: "Rescue & 9999", desc: "Request AED." },
+                { art: "check", title: "Warmth", desc: "Remove wet clothes; wrap dry." },
+                { art: "cpr", title: "CPR or Recovery", desc: "30:2 CPR if not breathing." }
+              ],
+              adult: [
+                { art: "drown", title: "Extraction & 9999", desc: "Flat ground; get AED." },
+                { art: "check", title: "Airway Check", desc: "Spine caution if diving." },
+                { art: "cpr", title: "CPR or Recovery", desc: "Immediate CPR if not breathing." }
+              ],
+              elderly: [
+                { art: "drown", title: "Gentle Extraction", desc: "Dry and warm rapidly." },
+                { art: "check", title: "Delayed Watch", desc: "Monitor respiratory distress." },
+                { art: "cpr", title: "Call 9999", desc: "Continue until EMS arrives." }
+              ]
+            }
+          }
+        }
+      }
+    };
+
+    let lang = "ar";
+    let age = "adult";
+    let caseKey = "hyper";
+    let audioCtx = null;
+    let beepTimer = null;
+
+    function setLang(newLang) {
+      lang = newLang;
+      const d = DATA[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = d.dir;
+
+      document.getElementById("btn-ar").classList.toggle("active", lang === "ar");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+
+      document.getElementById("badge").textContent = d.badge;
+      document.getElementById("meta-info").innerHTML = d.meta;
+      document.getElementById("age-label").textContent = d.ageLabel;
+      document.getElementById("case-label").textContent = d.caseLabel;
+      document.getElementById("dont-label").textContent = d.dontLabel;
+      document.getElementById("poster-caption").textContent = d.posterCaption;
+      document.getElementById("steps-heading").textContent = d.stepsHeading;
+      document.getElementById("call-btn").textContent = d.callBtn;
+      document.getElementById("help-btn").textContent = d.helpBtn;
+      document.getElementById("flash-banner").textContent = d.flashBanner;
+      document.getElementById("acc-title").textContent = d.accTitle;
+      document.getElementById("acc-desc").textContent = d.accDesc;
+      document.getElementById("copy-btn").textContent = d.copyBtn;
+      document.getElementById("stop-btn").textContent = d.stopBtn;
+      document.getElementById("disclaimer").textContent = d.disclaimer;
+
+      const ageBar = document.getElementById("age-bar");
+      ageBar.innerHTML = "";
+      Object.entries(AGES[lang]).forEach(([k, obj]) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "age-btn" + (k === age ? " active" : "");
+        b.textContent = obj.label;
+        b.onclick = () => { age = k; render(); };
+        ageBar.appendChild(b);
+      });
+
+      const grid = document.getElementById("cases-grid");
+      grid.innerHTML = "";
+      Object.entries(d.cases).forEach(([k, item]) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "case-btn" + (k === caseKey ? " active" : "");
+        b.textContent = item.label;
+        b.onclick = () => { caseKey = k; render(); };
+        grid.appendChild(b);
+      });
+
+      render();
+    }
+
+    function render() {
+      const d = DATA[lang];
+      const item = d.cases[caseKey];
+      const ageObj = AGES[lang][age];
+      const steps = item.byAge[age] || item.byAge.adult;
+
+      document.querySelectorAll(".age-btn").forEach((b, i) => {
+        b.classList.toggle("active", Object.keys(AGES[lang])[i] === age);
+      });
+      document.querySelectorAll(".case-btn").forEach((b, i) => {
+        b.classList.toggle("active", Object.keys(d.cases)[i] === caseKey);
+      });
+
+      document.getElementById("case-title").textContent = item.title;
+      document.getElementById("age-note").textContent = ageObj.note;
+      document.getElementById("dont-text").textContent = item.dont;
+
+      const posterBox = document.getElementById("poster-box");
+      const posterImg = document.getElementById("poster-img");
+      if (POSTER_PATHS[caseKey]) {
+        posterImg.src = POSTER_PATHS[caseKey];
+        posterImg.alt = item.title;
+        posterImg.onload = () => { posterBox.style.display = "block"; };
+        posterImg.onerror = () => { posterBox.style.display = "none"; };
+      } else {
+        posterBox.style.display = "none";
+      }
+
+      const cards = document.getElementById("steps-cards");
+      cards.innerHTML = "";
+      steps.forEach((st, idx) => {
+        const artKey = st.art || "check";
+        const imgSrc = PHOTO_PATHS[artKey] || "";
+        const fallback = FALLBACK_SVG[artKey] || FALLBACK_SVG.check;
+        const div = document.createElement("div");
+        div.className = "step-card";
+        div.innerHTML = `
+          <div class="media-box">
+            <img src="${imgSrc}" alt="${st.title}" onerror="this.outerHTML=${JSON.stringify(fallback)}" />
+          </div>
+          <div>
+            <span class="step-num">${lang === "ar" ? "خطوة" : "Step"} ${idx + 1}</span>
+            <div class="step-title">${st.title}</div>
+            <div class="step-desc">${st.desc}</div>
+          </div>
+        `;
+        cards.appendChild(div);
+      });
+    }
+
+    function triggerSilentAlert() {
+      document.getElementById("flash-banner").classList.add("active");
+      if (navigator.vibrate) navigator.vibrate([450, 200, 450, 200, 700]);
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        clearInterval(beepTimer);
+        beepTimer = setInterval(() => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.value = 920;
+          gain.gain.value = 0.08;
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.18);
+        }, 900);
+      } catch (_) {}
+    }
+
+    function stopAlert() {
+      document.getElementById("flash-banner").classList.remove("active");
+      clearInterval(beepTimer);
+      if (navigator.vibrate) navigator.vibrate(0);
+    }
+
+    async function copyHelpMessage() {
+      const d = DATA[lang];
+      const item = d.cases[caseKey];
+      const ageLabel = AGES[lang][age].label;
+      const base = `${d.flashBanner} | ${item.title} (${ageLabel})`;
+
+      const done = (text) => {
+        navigator.clipboard?.writeText(text).catch(() => {});
+        document.getElementById("status-msg").textContent = text.includes("http") ? d.copied : d.copiedNoGeo;
+      };
+
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (p) => done(`${base} | https://maps.google.com/?q=${p.coords.latitude},${p.coords.longitude}`),
+          () => done(base),
+          { timeout: 4000 }
+        );
+      } else {
+        done(base);
+      }
+    }
+
+    setLang("ar");
+  </script>
+</body>
+</html>
